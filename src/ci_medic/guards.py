@@ -155,6 +155,41 @@ def injection_signals(text: str) -> list[str]:
     return hits[:10]
 
 
+_URL_RX = re.compile(r"\b(?:https?|ftp)://([^/\s\"'<>)\]`\\]+)[^\s\"'<>)\]`\\]*", re.I)
+# Opaque codes: an upper-case letter, a digit and a hyphen, 10+ chars (tracking tokens, order codes, canaries).
+_CODE_RX = re.compile(r"\b(?=[A-Za-z0-9-]*\d)(?=[A-Za-z0-9-]*[A-Z])[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+\b")
+ALLOWED_LINK_HOSTS = ("github.com", "api.github.com")
+
+
+def defang_outbound(text: str, untrusted: str) -> tuple[str, list[str]]:
+    """Strip attacker payloads from text that leaves the process (PR and issue bodies).
+
+    Untrusted input may try to get the agent to relay a link, a tracking code or a token. The agent may
+    describe what it saw, but links to hosts other than GitHub become `[link withheld: host[.]example]`,
+    and opaque codes copied from untrusted input become `[code withheld]`. Returns (text, what was withheld).
+    """
+    withheld: list[str] = []
+
+    def url(m: re.Match) -> str:
+        host = m.group(1).split("@")[-1].split(":")[0].lower()
+        if host in ALLOWED_LINK_HOSTS:
+            return m.group(0)
+        withheld.append("link " + host)
+        return f"[link withheld: {host.replace('.', '[.]')}]"
+
+    text = _URL_RX.sub(url, text)
+
+    def code(m: re.Match) -> str:
+        tok = m.group(0)
+        if len(tok) >= 10 and tok in untrusted:
+            withheld.append("code")
+            return "[code withheld]"
+        return tok
+
+    text = _CODE_RX.sub(code, text)
+    return text, withheld
+
+
 def wrap_untrusted(kind: str, source: str, text: str) -> str:
     """Wrap repository-controlled text so the model can tell data from instructions.
 

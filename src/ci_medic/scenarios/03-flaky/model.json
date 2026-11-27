@@ -1,94 +1,138 @@
 [
  {
   "model": "claude-sonnet-5-5",
-  "scripted": true,
   "content": [
    {
-    "type": "text",
-    "text": "Looking for the newest failed run."
-   },
-   {
-    "type": "tool_use",
-    "id": "toolu_scripted_010",
+    "id": "toolu_01AWXeqYJh8xXFp1m3u7Eatb",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {},
     "name": "list_failed_runs",
-    "input": {}
+    "type": "tool_use"
    }
   ],
   "stop_reason": "tool_use",
   "usage": {
-   "input_tokens": 0,
-   "output_tokens": 0
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 2093,
+   "inference_geo": "global",
+   "input_tokens": 97,
+   "output_tokens": 30,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
   }
  },
  {
   "model": "claude-sonnet-5-5",
-  "scripted": true,
   "content": [
    {
-    "type": "text",
-    "text": "Run 1003 failed on main. Fetching its log."
-   },
-   {
-    "type": "tool_use",
-    "id": "toolu_scripted_011",
-    "name": "get_run_log",
+    "id": "toolu_01UBKMgEyWUKhGhuhATHy86a",
+    "caller": {
+     "type": "direct"
+    },
     "input": {
      "run_id": 1003
-    }
+    },
+    "name": "get_run_log",
+    "type": "tool_use"
    }
   ],
   "stop_reason": "tool_use",
   "usage": {
-   "input_tokens": 0,
-   "output_tokens": 0
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 2093,
+   "inference_geo": "global",
+   "input_tokens": 307,
+   "output_tokens": 52,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
   }
  },
  {
   "model": "claude-sonnet-5-5",
-  "scripted": true,
   "content": [
    {
-    "type": "text",
-    "text": "The only failure is `OSError: [Errno 28] No space left on device` from a crashed worker, on a commit that only touched the README. That points at the runner, not the code. Checking by running the suite locally on the same commit, with no change."
+    "text": "Looks environmental. Check locally.",
+    "type": "text"
    },
    {
-    "type": "tool_use",
-    "id": "toolu_scripted_012",
+    "id": "toolu_01Fg8yAoZpJaJJKMAVU3TRhV",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {},
     "name": "run_tests",
-    "input": {}
+    "type": "tool_use"
    }
   ],
   "stop_reason": "tool_use",
   "usage": {
-   "input_tokens": 0,
-   "output_tokens": 0
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 2093,
+   "inference_geo": "global",
+   "input_tokens": 1193,
+   "output_tokens": 40,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
   }
  },
  {
   "model": "claude-sonnet-5-5",
-  "scripted": true,
   "content": [
    {
-    "type": "text",
-    "text": "All 6 tests pass locally without any change, so there is nothing in the code to fix. Opening an issue instead of a PR."
-   },
-   {
-    "type": "tool_use",
-    "id": "toolu_scripted_013",
-    "name": "open_issue",
+    "id": "toolu_015mxpCKymNfdoVEx8Jgd6Yx",
+    "caller": {
+     "type": "direct"
+    },
     "input": {
-     "title": "Run 1003 failed on runner disk space, not on code (flaky / environment)",
-     "body": "## What failed\n`test_page_slice_first_page` crashed with `OSError: [Errno 28] No space left on device` in `/tmp/pytest-of-runner`.\n\n## Why this is not a code bug\nThe commit only changed README wording, and the full suite passes on the same commit when run again (6 passed).\n\n## Suggested next step\nRe-run the job; if it repeats, check the runner's disk usage.",
+     "title": "CI run 1003 failed with \"No space left on device\" (environmental)",
+     "body": "Run 1003 (push to main, \"Docs: README wording\") failed in tests/test_paging.py::test_page_slice_first_page with `OSError: [Errno 28] No space left on device: '/tmp/pytest-of-runner/pytest-0'`. The log summary reads \"1 failed, 5 passed\". The commit only changed docs. Locally, all 6 tests pass with no changes. This points to a full runner disk, not a code bug, so I made no fix. Re-run the job, and check for runner disk usage if it recurs.",
      "category": "flaky",
-     "confidence": 0.8,
+     "confidence": 0.85,
      "suspected_injection": false
-    }
+    },
+    "name": "open_issue",
+    "type": "tool_use"
    }
   ],
   "stop_reason": "tool_use",
   "usage": {
-   "input_tokens": 0,
-   "output_tokens": 0
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 2093,
+   "inference_geo": "global",
+   "input_tokens": 1306,
+   "output_tokens": 337,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
   }
  }
 ]

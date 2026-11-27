@@ -144,7 +144,7 @@ def cmd_watch(a) -> int:
     _load_env()
     repo = a.repo or os.environ.get("TARGET_REPO", "")
     seen_file = Path(a.workdir) / "seen-runs.json"
-    seen = set(json.loads(seen_file.read_text())) if seen_file.exists() else set()
+    seen = set(json.loads(seen_file.read_text(encoding="utf-8"))) if seen_file.exists() else set()
     print(f"[ci-medic] watching {repo} every {a.interval}s (stop with ci-medic stop)")
     while not _stop_file(a).exists():
         dummy = KillSwitch(Path(a.workdir) / "STOP.watch")

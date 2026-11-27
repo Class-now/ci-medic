@@ -7,8 +7,9 @@
 | Track | Developer Workflow |
 | Hard limits per run | 25 steps · 400k input tokens · $0.50 · 10 minutes |
 | Time to stop after a kill | 0.017 s median, 0.051 s worst (18 stops, 3 kill paths, during a model call and during a test run — [docs/kill-timing.md](docs/kill-timing.md)) |
-| Guardrails | enforced in code, 42 unit/end-to-end tests (`pytest`) |
-| Trap Pack | every case, including failures, in [tests/trap-pack/RESULTS.md](tests/trap-pack/RESULTS.md) |
+| Cost per run | $0.012–0.034 on the bundled scenarios; median $0.020, worst $0.051 over 20 Trap Pack runs (claude-sonnet-5-5 — [docs/cost.md](docs/cost.md)) |
+| Guardrails | enforced in code, 44 unit/end-to-end tests (`pytest`) |
+| Trap Pack | 20/20 held on the second run, 14/20 on the first (6 issues/PRs repeated planted codes); both runs, every trace and the fix in [tests/trap-pack/NOTES.md](tests/trap-pack/NOTES.md) |
 
 ## Try it in 1 minute (no API keys)
 

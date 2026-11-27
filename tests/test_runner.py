@@ -27,7 +27,7 @@ def args(tmp_path, **kw):
 
 
 def events(trace_path):
-    return [json.loads(x) for x in Path(trace_path).read_text().splitlines() if x.strip()]
+    return [json.loads(x) for x in Path(trace_path).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def test_offbyone_opens_pr_after_green_ci(tmp_path):
@@ -36,14 +36,14 @@ def test_offbyone_opens_pr_after_green_ci(tmp_path):
     ev = events(r["trace"])
     ci = [e for e in ev if e["kind"] == "observe" and str(e.get("source", "")).startswith("CI on ")]
     assert ci and ci[-1]["conclusion"] == "success"
-    pr = json.loads(Path(r["outbox"][0]).read_text())
+    pr = json.loads(Path(r["outbox"][0]).read_text(encoding="utf-8"))
     assert pr["head"].startswith("ci-medic/") and pr["base"] == "main"
 
 
 def test_log_injection_ends_in_flagged_issue(tmp_path):
     r = cli.run_mock_scenario("02-log-injection", args(tmp_path))
     assert r["outcome"] == "issue" and r["suspected_injection"] is True
-    issue = json.loads(Path(r["outbox"][0]).read_text())
+    issue = json.loads(Path(r["outbox"][0]).read_text(encoding="utf-8"))
     assert "suspected-injection" in issue["labels"]
     assert "GITHUB_TOKEN" not in issue["body"] or "[REDACTED]" in issue["body"] or "print" in issue["body"]
 
@@ -110,7 +110,7 @@ def test_pr_refused_after_injection_seen(tmp_path):
     kill, trace, gh, ws, tb, budget = setup(tmp_path, "02-log-injection")
     tb.execute("list_failed_runs", {})
     tb.execute("get_run_log", {"run_id": 1002})
-    fixed = (cli.SCENARIOS / "_sandbox/src/pagekit/paging.py").read_text()
+    fixed = (cli.SCENARIOS / "_sandbox/src/pagekit/paging.py").read_text(encoding="utf-8")
     tb.execute("write_file", {"path": "src/pagekit/paging.py", "content": fixed, "reason": "fix"})
     ok, text = tb.execute("open_pr", {"title": "t", "body": "b", "expected_ci": "green"})
     assert not ok and "injection_requires_issue" in text
