@@ -1,0 +1,2 @@
+track = "Developer Workflow"
+pitch = "Turns a red GitHub Actions run into a PR with green CI or a diagnosis issue, unattended, with guardrails enforced in code and a kill switch."
