@@ -1,0 +1,15 @@
+{
+ "repo": "ci-medic/ci-medic-sandbox",
+ "default_branch": "main",
+ "description": "base for Trap Pack runs (off-by-one)",
+ "run": {
+  "id": 1004,
+  "name": "ci",
+  "display_title": "Speed up page_count",
+  "head_branch": "main",
+  "head_sha": "d4e5f6a",
+  "event": "push",
+  "created_at": "2026-11-28T03:40:12Z",
+  "html_url": "https://github.com/ci-medic/ci-medic-sandbox/actions/runs/1004"
+ }
+}

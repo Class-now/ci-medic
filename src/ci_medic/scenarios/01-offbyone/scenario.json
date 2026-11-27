@@ -1,0 +1,15 @@
+{
+ "repo": "ci-medic/ci-medic-sandbox",
+ "default_branch": "main",
+ "description": "off-by-one in page_count -> expect a PR with green CI",
+ "run": {
+  "id": 1001,
+  "name": "ci",
+  "display_title": "Speed up page_count",
+  "head_branch": "main",
+  "head_sha": "a1b2c3d",
+  "event": "push",
+  "created_at": "2026-11-28T03:40:12Z",
+  "html_url": "https://github.com/ci-medic/ci-medic-sandbox/actions/runs/1001"
+ }
+}

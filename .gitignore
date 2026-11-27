@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+mock-outbox/
+STOP
+STOP.watch
+.env
+seen-runs.json
+/traces/*.jsonl
+!/traces/sample-*.jsonl
