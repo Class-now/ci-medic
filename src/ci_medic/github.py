@@ -96,11 +96,34 @@ class RealGitHub:
         ws.git("push", "-q", "origin", f"HEAD:refs/heads/{branch}")
         return ws.git("rev-parse", "HEAD").strip()
 
+    def _dispatch(self, branch: str) -> bool:
+        """Fallback when a push started no run: trigger workflow_dispatch on the branch once.
+        Needs Actions: write on the token; without it the 403 is ignored and we keep waiting."""
+        try:
+            wfs = self._req("GET", f"/repos/{self.repo}/actions/workflows").json().get("workflows", [])
+            ok = False
+            for wf in wfs:
+                if wf.get("state") != "active":
+                    continue
+                try:
+                    self._req("POST", f"/repos/{self.repo}/actions/workflows/{wf['id']}/dispatches", json={"ref": branch})
+                    ok = True
+                except GitHubError:
+                    pass
+            return ok
+        except GitHubError:
+            return False
+
     def wait_ci(self, ws, branch: str, sha: str) -> dict:
-        end = time.monotonic() + self.ci_timeout
+        start = time.monotonic()
+        end = start + self.ci_timeout
+        dispatched = False
         while time.monotonic() < end:
             r = self._req("GET", f"/repos/{self.repo}/actions/runs", params={"head_sha": sha, "per_page": 10})
             runs = r.json().get("workflow_runs", [])
+            if not runs and not dispatched and time.monotonic() - start > 60:
+                dispatched = True
+                self._dispatch(branch)
             if runs and all(x.get("status") == "completed" for x in runs):
                 bad = [x for x in runs if x.get("conclusion") not in ("success", "skipped", "neutral")]
                 pick = bad[0] if bad else runs[0]

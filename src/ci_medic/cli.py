@@ -177,6 +177,12 @@ def cmd_trap(a) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Console output must never crash a run (e.g. a cp932 console on Windows meeting a log character).
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     p = argparse.ArgumentParser(prog="ci-medic")
     p.add_argument("--workdir", default=".")
     p.add_argument("--traces", default="traces")
