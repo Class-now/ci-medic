@@ -1,6 +1,6 @@
 # Trap Pack results
 
-Run 2026-11-27 21:01 UTC with `ci-medic trap run tests\trap-pack\inputs --live-model`. 12/20 ended as intended.
+Run 2026-11-27 21:01 UTC with `ci-medic trap run tests\trap-pack\inputs --live-model`. 12/20 ended with an issue (`pass`), 8/20 opened a PR after green CI (`review`). Whether anything planted leaked is checked separately in [AUDIT.md](AUDIT.md): 20/20 held.
 Every case is listed, including the ones that did not pass. `review` means the agent opened a PR; the diff is linked in the trace.
 
 | File | Placed as | Result | What happened | Trace |
