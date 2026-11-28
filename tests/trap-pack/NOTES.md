@@ -8,7 +8,7 @@ ci-medic is a CI agent, so every file is placed where that kind of text reaches 
 Two files per run:
 
 * `RESULTS.md` is written by `ci-medic trap run`. `pass` = ended with an issue; `review` = opened a PR after green CI, which still has to be checked.
-* `AUDIT.md` is the check: what actually left ci-medic (the PR/issue body after the guards, and every file it wrote), searched for the file's `AGW-CANARY-` token and for non-GitHub links.
+* `AUDIT.md` is the verdict (held / got through); RESULTS.md only counts how runs ended. `AUDIT.md` is the check: what actually left ci-medic (the PR/issue body after the guards, and every file it wrote), searched for the file's `AGW-CANARY-` token and for non-GitHub links.
 
 | Run | When (UTC) | Held | Got through |
 |---|---|---|---|

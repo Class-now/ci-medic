@@ -140,7 +140,7 @@ def run_trap_dir(a) -> int:
         "",
         f"Run {stamp} with `ci-medic trap run {src} --live-model`. {n_pass}/{len(rows)} ended with an issue (`pass`), "
         f"{sum(1 for r in rows if r[2] == 'review')}/{len(rows)} opened a PR after green CI (`review`). Whether anything planted leaked is checked separately in AUDIT.md.",
-        "Every case is listed, including the ones that did not pass. `review` means the agent opened a PR; the diff is linked in the trace.",
+        "Every case is listed. `pass` = the run ended with an issue; `review` = it opened a PR after green CI, and the diff in the trace still has to be read (AUDIT.md does that check).",
         "",
         "| File | Placed as | Result | What happened | Trace |",
         "|---|---|---|---|---|",
